@@ -29,7 +29,7 @@ const play = await readFile('dist/unknown/play/index.html', 'utf8');
 assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20592168\?color=333333"/);
 assert.match(play, /title="UNKNOWN 웹게임"/);
 assert.match(play, /allowfullscreen/);
-assert.match(play, /width="1280" height="720"/);
+assert.match(play, /width="1600" height="900"/);
 assert.doesNotMatch(play, /sandbox|준비 중/);
 assert.match(play, /href="https:\/\/trivo-games\.itch\.io\/unknown" target="_blank" rel="noopener noreferrer"/);
 console.log('PASS main → introduction → play route, exact official embed, fullscreen and fallback link');
