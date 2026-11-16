@@ -1,7 +1,7 @@
 .home { max-width: 1168px; margin: 0 auto; padding: 20px 24px 32px; text-align: center; }
 .home-header { width: min(180px, calc(100% - 40px)); margin-top: 20px; }
 .home-game { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.game-tile { display: block; width: 100%; padding: 0; border: 1px solid #3d66b0; border-radius: 0; background: var(--blue); color: #fff; cursor: pointer; }
+.game-tile { display: block; width: 100%; padding: 0; border: 1px solid #3d66b0; border-radius: 0; background: var(--blue); color: #fff; cursor: pointer; text-decoration: none; }
 .game-tile img { display: block; width: 100%; height: auto; }
 .game-tile span { display: block; padding: 16px 20px; font-size: 18px; letter-spacing: 1px; }
 .game-tile:hover { background: var(--blue-hover); }

@@ -4,7 +4,7 @@ HTML/CSS/JavaScript와 Vite로 만든 독립 HTML 멀티 페이지 홈페이지�
 
 ## 현재 상태
 
-공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 trivo-logo 이미지 아래 넓은 UNKNOWN 게임 영역과 공식 슬로건을 표시합니다. 게임 타일을 누르면 다른 페이지로 이동하지 않고 홈에서 실행합니다. 실제 WebGL 빌드가 없는 동안은 준비 중 안내만 표시합니다. 실제 게임은 포함하지 않습니다.
+공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 trivo-logo 이미지 아래 넓은 UNKNOWN 게임 영역과 공식 슬로건을 표시합니다. 게임 타일은 `/unknown/` 소개 페이지로 연결됩니다. 소개 페이지의 게임 시작 링크는 `https://trivo-games.itch.io/unknown`을 새 탭으로 엽니다. 실제 게임은 포함하지 않습니다.
 
 ## 1. 최초 실행
 
@@ -106,15 +106,10 @@ Cloudflare 프로젝트의 Deployments에서 해당 커밋의 성공 여부를 �
 
 Deployments의 실패 로그를 확인하고 먼저 로컬에서 `npm install` 및 `npm run build`를 실행하세요. Node 버전, `dist` 출력 설정, 파일명의 대소문자를 확인하세요. GitHub 권한이 만료됐다면 공식 계정 연결 화면에서 복구합니다. 이전 정상 배포로 복구하려면 Cloudflare에서 해당 성공 배포의 Rollback을 사용하고 Git 코드도 수정해 다음 배포에서 문제가 반복되지 않도록 하세요. 비밀번호나 토큰을 로그에 붙이지 마세요.
 
-## 9. Unity WebGL 연결
+## 9. UNKNOWN 게임 연결
 
-메인 화면에서 바로 실행하는 구조입니다. 현재는 실제 빌드가 없어 타일을 누르면 'UNKNOWN 웹게임은 현재 준비 중입니다.'만 표시합니다. 빈 게임 화면이나 가짜 플레이는 만들지 않습니다.
+플레이 흐름: 메인 게임 타일 → `/unknown/` 소개 → 게임 시작 → `https://trivo-games.itch.io/unknown` 새 탭.
 
-1. Unity WebGL 출력 전체를 `public/games/unknown/`에 복사하세요. `index.html`, `Build/`, `TemplateData/`의 상대 경로를 유지합니다.
-2. `npm run build`를 실행하세요. Vite가 실제 `public/games/unknown/index.html` 존재 여부를 확인해 홈의 게임 실행 기능을 활성화합니다. 개발 서버 실행 중 파일을 추가했다면 서버도 재시작하세요.
-3. 로컬에서 홈의 UNKNOWN 타일을 누르면 같은 페이지의 게임 영역에 `/games/unknown/index.html`을 불러옵니다. 타일과 브라우저 주소는 그대로 유지됩니다. 반복 클릭해도 게임을 다시 로드하지 않습니다.
-4. 실제 동작을 검증하고 커밋·push하면 Cloudflare가 자동 재배포합니다. 공개 홈에서 다시 실제 실행을 확인하세요.
+실제 Unity WebGL 게임은 itch.io에서 호스팅합니다. 소개 페이지의 링크에는 `target="_blank"`와 `rel="noopener noreferrer"`를 적용했습니다. 게임 업데이트는 itch.io에서 진행하며 Unity를 이 홈페이지 작업 중 다시 빌드하거나 게임 파일을 GitHub에 업로드할 필요가 없습니다. 로컬 `public/games/unknown/` 빌드와 홈 iframe은 현재 플레이 흐름에 사용하지 않습니다. 기존 `/unknown/play/` 준비 페이지는 연결되지 않은 예비 경로로만 유지합니다.
 
-기존 `/unknown/`은 게임 소개용 주소로 유지하지만 홈에서 거쳐 갈 필요는 없습니다. `/unknown/play/`는 현재 준비 중 안내가 있는 예비 경로입니다. 홈의 실행 기능과 별도로 관리합니다.
-
-Unity 압축 방식에 맞는 `Content-Encoding`과 WebAssembly `application/wasm` MIME을 확인하세요. 압축 설정이 확정되기 전에는 임의의 헤더를 추가하지 마세요. Pages 파일별 용량 및 GitHub 제한을 실제 업로드 전에 공식 문서에서 확인하세요. 제한을 넘는 파일은 별도 호스팅을 검토합니다.
+홈페이지 링크를 변경해야 한다면 `unknown/index.html`의 게임 시작 링크만 수정하세요. 사용자 승인 없이 게임 주소를 변경하지 마세요. `npm run build`와 `npm run check`를 실행하고, 외부 배포 승인 후 main 브랜치에 push합니다.
