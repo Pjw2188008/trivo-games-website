@@ -20,10 +20,17 @@ for (const page of pages) {
 }
 assert.match(await readFile('dist/philosophy/index.html', 'utf8'), /WE DARE\. YOU PLAY\./);
 const intro = await readFile('dist/unknown/index.html', 'utf8');
-assert.match(intro, /href="https:\/\/trivo-games\.itch\.io\/unknown" target="_blank" rel="noopener noreferrer">게임 시작<\/a>/);
+assert.match(intro, /href="\/unknown\/play\/">게임 시작<\/a>/);
 assert.doesNotMatch(intro, /game-notice|웹게임 준비 중|실제 플레이는 아직 제공하지 않습니다/);
 const home = await readFile('dist/index.html', 'utf8');
 assert.match(home, /class="game-tile" href="\/unknown\/"/);
 assert.doesNotMatch(home, /data-inline-game|inline-game-notice/);
-console.log('PASS main → UNKNOWN introduction → exact itch.io new-tab link with security attributes');
+const play = await readFile('dist/unknown/play/index.html', 'utf8');
+assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20592168\?color=333333"/);
+assert.match(play, /title="UNKNOWN 웹게임"/);
+assert.match(play, /allowfullscreen/);
+assert.match(play, /width="1280" height="720"/);
+assert.doesNotMatch(play, /sandbox|준비 중/);
+assert.match(play, /href="https:\/\/trivo-games\.itch\.io\/unknown" target="_blank" rel="noopener noreferrer"/);
+console.log('PASS main → introduction → play route, exact official embed, fullscreen and fallback link');
 if (missingImages.size) console.warn(`PENDING original image files (text fallbacks used): ${[...missingImages].join(', ')}`);

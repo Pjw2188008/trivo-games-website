@@ -4,7 +4,7 @@ HTML/CSS/JavaScript와 Vite로 만든 독립 HTML 멀티 페이지 홈페이지�
 
 ## 현재 상태
 
-공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 trivo-logo 이미지 아래 넓은 UNKNOWN 게임 영역과 공식 슬로건을 표시합니다. 게임 타일은 `/unknown/` 소개 페이지로 연결됩니다. 소개 페이지의 게임 시작 링크는 `https://trivo-games.itch.io/unknown`을 새 탭으로 엽니다. 실제 게임은 포함하지 않습니다.
+공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 trivo-logo 이미지 아래 넓은 UNKNOWN 게임 영역과 공식 슬로건을 표시합니다. 게임 타일은 `/unknown/` 소개 페이지로 연결됩니다. 소개 페이지의 게임 시작 링크는 `/unknown/play/`로 이동하며 공식 itch.io Game Embed로 게임을 표시합니다. 실제 게임은 포함하지 않습니다.
 
 ## 1. 최초 실행
 
@@ -108,8 +108,10 @@ Deployments의 실패 로그를 확인하고 먼저 로컬에서 `npm install` �
 
 ## 9. UNKNOWN 게임 연결
 
-플레이 흐름: 메인 게임 타일 → `/unknown/` 소개 → 게임 시작 → `https://trivo-games.itch.io/unknown` 새 탭.
+플레이 흐름: 메인 게임 타일 → `/unknown/` 소개 → 게임 시작 → `/unknown/play/` 실행.
 
-실제 Unity WebGL 게임은 itch.io에서 호스팅합니다. 소개 페이지의 링크에는 `target="_blank"`와 `rel="noopener noreferrer"`를 적용했습니다. 게임 업데이트는 itch.io에서 진행하며 Unity를 이 홈페이지 작업 중 다시 빌드하거나 게임 파일을 GitHub에 업로드할 필요가 없습니다. 로컬 `public/games/unknown/` 빌드와 홈 iframe은 현재 플레이 흐름에 사용하지 않습니다. 기존 `/unknown/play/` 준비 페이지는 연결되지 않은 예비 경로로만 유지합니다.
+공식 Game Embed 주소는 `https://itch.io/embed-upload/20592168?color=333333`입니다. `unknown/play/index.html`에서 iframe으로 표시하며, 1280×720 기준의 16:9 비율로 화면 너비에 맞게 축소됩니다. title과 전체화면 속성을 적용했고 sandbox는 추가하지 않았습니다. 로딩 시간 안내와 `https://trivo-games.itch.io/unknown` 직접 실행 링크를 항상 제공합니다. 외부 iframe의 문서 로딩만으로 Unity 게임 로딩 성공을 판정하지 않습니다.
 
-홈페이지 링크를 변경해야 한다면 `unknown/index.html`의 게임 시작 링크만 수정하세요. 사용자 승인 없이 게임 주소를 변경하지 마세요. `npm run build`와 `npm run check`를 실행하고, 외부 배포 승인 후 main 브랜치에 push합니다.
+실제 Unity WebGL 게임은 itch.io에서 호스팅합니다. Unity 재빌드나 게임 파일의 GitHub·Cloudflare 직접 업로드는 이 홈페이지 변경에 필요하지 않습니다. 게임 업데이트는 itch.io에서 진행합니다. 사용자 승인 없이 게임 URL이나 Game Embed ID를 변경하지 마세요.
+
+홈페이지를 수정한 뒤 `npm run build`와 `npm run check`를 실행하세요. 검사 명령은 정적 경로·공식 iframe 주소·속성을 확인하며, 실제 Unity 실행과 전체화면 전환까지 검증하는 명령은 아닙니다. PC·모바일 크기와 실제 게임 실행·전체화면은 브라우저에서 확인해야 합니다. 외부 배포 승인 후 main 브랜치에 push합니다.
