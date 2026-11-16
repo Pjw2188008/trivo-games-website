@@ -4,7 +4,7 @@ HTML/CSS/JavaScript와 Vite로 만든 독립 HTML 멀티 페이지 홈페이지�
 
 ## 현재 상태
 
-공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 언노운 게임 버튼과 공식 슬로건을 표시하며 개발 철학 버튼은 제거했습니다. 실제 게임은 포함하지 않습니다.
+공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 trivo-logo 이미지 아래 작은 UNKNOWN 게임 타일과 공식 슬로건을 표시합니다. 게임 타일을 누르면 다른 페이지로 이동하지 않고 홈에서 실행합니다. 실제 WebGL 빌드가 없는 동안은 준비 중 안내만 표시합니다. 실제 게임은 포함하지 않습니다.
 
 ## 1. 최초 실행
 
@@ -41,7 +41,7 @@ npm run preview
 
 ## 3. 로고와 게임 대표 이미지
 
-메인 로고 원본은 `public/assets/logos/trivo-main.png`, 상단 마스코트는 `public/assets/logos/trivo-mascot.png`입니다. 파일을 같은 이름으로 교체하면 반영됩니다. 두 이미지 모두 원본 비율을 유지합니다. 중앙 메인 로고는 최대 420px, 상단 마스코트는 120px 너비로 표시합니다. 모바일에서는 화면에 맞게 줄어듭니다. 크기는 `home.css`의 `.main-logo`와 `global.css`의 `.site-header`에서 조절하세요.
+현재 사용하는 로고는 `public/assets/logos/trivo-logo.png`입니다. 같은 이름으로 교체하면 반영됩니다. 홈에서는 최대 420px, 소개 페이지에서는 250px 너비로 원본 비율을 유지하며 표시합니다. 캐릭터 이미지는 표시하지 않습니다. 게임 타일은 로고 아래 최대 280px 너비이며 모바일에서 화면에 맞게 줄어듭니다. 크기는 `home.css`의 `.home-header`, `.game-tile`과 `global.css`의 `.site-header`에서 조절하세요.
 
 UNKNOWN 대표 이미지는 `public/assets/games/unknown-cover.png`로 저장하세요. 이미지가 없으면 '게임 대표 이미지 준비 중'이 표시됩니다. 이미지 교체 후 다시 빌드하고 반영하세요.
 
@@ -108,11 +108,13 @@ Deployments의 실패 로그를 확인하고 먼저 로컬에서 `npm install` �
 
 ## 9. Unity WebGL 연결
 
-현재 `/unknown/play/`에는 준비 중 안내만 있습니다. Unity 빌드를 얻은 다음에만 연결합니다.
+메인 화면에서 바로 실행하는 구조입니다. 현재는 실제 빌드가 없어 타일을 누르면 'UNKNOWN 웹게임은 현재 준비 중입니다.'만 표시합니다. 빈 게임 화면이나 가짜 플레이는 만들지 않습니다.
 
-1. Unity의 WebGL 출력 전체를 `public/games/unknown/`에 복사합니다. `index.html`, `Build/`, `TemplateData/` 구조를 유지하세요.
-2. 실제 빌드를 검증한 후 `unknown/play/index.html` 본문에 게임 iframe을 추가합니다: `<iframe src="/games/unknown/index.html" title="UNKNOWN 웹게임" allow="fullscreen" allowfullscreen></iframe>`.
-3. `unknown/index.html`의 게임 시작 button을 `<a class="button" href="/unknown/play/">게임 시작</a>`로 바꿉니다. 준비 중 안내는 실제 제공 상태에 맞춰 수정합니다.
-4. 빌드·로컬 확인·커밋·push 후 공개 주소에서 실제 게임을 확인합니다.
+1. Unity WebGL 출력 전체를 `public/games/unknown/`에 복사하세요. `index.html`, `Build/`, `TemplateData/`의 상대 경로를 유지합니다.
+2. `npm run build`를 실행하세요. Vite가 실제 `public/games/unknown/index.html` 존재 여부를 확인해 홈의 게임 실행 기능을 활성화합니다. 개발 서버 실행 중 파일을 추가했다면 서버도 재시작하세요.
+3. 로컬에서 홈의 UNKNOWN 타일을 누르면 같은 페이지의 게임 영역에 `/games/unknown/index.html`을 불러옵니다. 타일과 브라우저 주소는 그대로 유지됩니다. 반복 클릭해도 게임을 다시 로드하지 않습니다.
+4. 실제 동작을 검증하고 커밋·push하면 Cloudflare가 자동 재배포합니다. 공개 홈에서 다시 실제 실행을 확인하세요.
 
-실행 페이지 주소 `/unknown/play/`와 빌드 자산 주소 `/games/unknown/`는 다릅니다. 빌드 전에는 실행 화면을 만들지 않습니다. Unity 압축 방식에 맞는 `Content-Encoding`과 WebAssembly `application/wasm` MIME을 확인하세요. 압축 설정이 확정되기 전에는 임의의 헤더를 추가하지 마세요. Pages 파일별 용량 및 GitHub 제한을 실제 업로드 전에 공식 문서에서 확인하세요. 제한을 넘는 파일은 별도 호스팅을 검토합니다.
+기존 `/unknown/`은 게임 소개용 주소로 유지하지만 홈에서 거쳐 갈 필요는 없습니다. `/unknown/play/`는 현재 준비 중 안내가 있는 예비 경로입니다. 홈의 실행 기능과 별도로 관리합니다.
+
+Unity 압축 방식에 맞는 `Content-Encoding`과 WebAssembly `application/wasm` MIME을 확인하세요. 압축 설정이 확정되기 전에는 임의의 헤더를 추가하지 마세요. Pages 파일별 용량 및 GitHub 제한을 실제 업로드 전에 공식 문서에서 확인하세요. 제한을 넘는 파일은 별도 호스팅을 검토합니다.

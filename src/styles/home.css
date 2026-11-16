@@ -1,8 +1,12 @@
-.home { max-width: 800px; margin: 0 auto; padding: 20px 24px 48px; text-align: center; }
-.main-logo { width: min(100%, 420px); margin: 0 auto; }
-.main-logo img { display: block; width: 100%; height: auto; }
-.main-logo .image-fallback { width: 100%; aspect-ratio: 3 / 2; }
-.home-navigation { display: flex; align-items: center; flex-direction: column; margin-top: 19px; gap: 34px; }
-.game-link { width: min(100%, 498px); min-height: 121px; }
-.home-slogan { margin: 0; color: #385e9f; font-size: clamp(15px, 3.5vw, 20px); letter-spacing: 2px; line-height: 1.6; }
-@media (max-width: 540px) { .home { padding: 24px 20px 40px; } .game-link { min-height: 100px; } .home-navigation { gap: 28px; } }
+.home { max-width: 1040px; margin: 0 auto; padding: 28px 24px 48px; text-align: center; }
+.home-header { width: min(420px, calc(100% - 40px)); margin-top: 32px; }
+.home-game { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.game-tile { display: block; width: min(100%, 280px); padding: 0; border: 1px solid #3d66b0; border-radius: 0; background: var(--blue); color: #fff; cursor: pointer; }
+.game-tile img { display: block; width: 100%; height: auto; }
+.game-tile span { display: block; padding: 13px 16px; font-size: 15px; letter-spacing: 1px; }
+.game-tile:hover { background: var(--blue-hover); }
+.game-notice { margin: 0; color: #3e5273; line-height: 1.8; word-break: keep-all; }
+.inline-game-panel { width: 100%; }
+.inline-game-panel iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 0; }
+.home-slogan { margin: 28px 0 0; color: #385e9f; font-size: clamp(15px, 3.5vw, 20px); letter-spacing: 2px; line-height: 1.6; }
+@media (max-width: 540px) { .home { padding: 24px 20px 40px; } .inline-game-panel iframe { min-height: 240px; } }

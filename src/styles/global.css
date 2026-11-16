@@ -3,10 +3,10 @@
 body { margin: 0; }
 a { color: inherit; }
 button { font: inherit; }
-.site-header { width: 120px; max-width: calc(100% - 40px); margin: 20px auto 0; }
+.site-header { width: 250px; max-width: calc(100% - 40px); margin: 20px auto 0; }
 .brand { display: block; text-decoration: none; }
-.brand-mascot { display: block; width: 100%; }
-.brand-mascot img { display: block; width: 100%; height: auto; }
+.brand-logo { display: block; width: 100%; }
+.brand-logo img { display: block; width: 100%; height: auto; }
 .brand-text { display: flex; min-height: 38px; align-items: center; justify-content: center; color: #252b36; font-family: Georgia, serif; letter-spacing: 2px; font-size: 16px; text-align: center; }
 [hidden] { display: none !important; }
 .button { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 16px 24px; border: 1px solid #3d66b0; border-radius: 0; background: var(--blue); color: #fff; text-align: center; text-decoration: none; cursor: pointer; line-height: 1.5; font-size: 16px; letter-spacing: 1px; }
