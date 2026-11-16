@@ -4,7 +4,7 @@ HTML/CSS/JavaScript와 Vite로 만든 독립 HTML 멀티 페이지 홈페이지�
 
 ## 현재 상태
 
-홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 실제 게임은 포함하지 않습니다. 공개 배포와 GitHub/Cloudflare 자동 연동은 계정 인증과 공개 직전 승인이 완료되어야 합니다. 이 문서의 절차는 설정 안내이며 배포 완료를 의미하지 않습니다.
+공개 주소는 https://trivo-games-website.pages.dev 입니다. GitHub의 Pjw2188008/trivo-games-website 비공개 저장소 main 브랜치와 Cloudflare Pages가 연결되어 있습니다. 홈, UNKNOWN 소개, 개발 철학, 향후 게임 실행용 준비 페이지를 구현했습니다. 홈에는 언노운 게임 버튼과 공식 슬로건을 표시하며 개발 철학 버튼은 제거했습니다. 실제 게임은 포함하지 않습니다.
 
 ## 1. 최초 실행
 
@@ -29,7 +29,7 @@ npm run preview
 
 | 파일 | 수정 내용 |
 | --- | --- |
-| `index.html` | 메인 화면과 두 버튼 |
+| `index.html` | 메인 화면, 게임 버튼과 슬로건 |
 | `unknown/index.html` | 게임 소개와 시스템 설명 |
 | `philosophy/index.html` | 개발 철학 |
 | `src/styles/global.css` | 공통 로고·색상·버튼 |
@@ -41,7 +41,7 @@ npm run preview
 
 ## 3. 로고와 게임 대표 이미지
 
-제공된 로고 원본을 `public/assets/logos/trivo-main.png`로 저장하세요. 현재 원본 파일이 없으면 텍스트가 표시됩니다. 로고를 임의로 재생성하지 않았습니다. 홈의 중앙 이미지는 원본 전체 비율을 유지합니다. 상단 로고는 같은 원본의 워드마크 영역을 CSS로 잘라 표시합니다(1536×1024 원본 기준). 다른 비율의 파일이라면 `global.css`의 `.brand-crop img` 위치를 조절하세요.
+메인 로고 원본은 `public/assets/logos/trivo-main.png`, 상단 마스코트는 `public/assets/logos/trivo-mascot.png`입니다. 파일을 같은 이름으로 교체하면 반영됩니다. 두 이미지 모두 원본 비율을 유지합니다. 중앙 메인 로고는 최대 420px, 상단 마스코트는 120px 너비로 표시합니다. 모바일에서는 화면에 맞게 줄어듭니다. 크기는 `home.css`의 `.main-logo`와 `global.css`의 `.site-header`에서 조절하세요.
 
 UNKNOWN 대표 이미지는 `public/assets/games/unknown-cover.png`로 저장하세요. 이미지가 없으면 '게임 대표 이미지 준비 중'이 표시됩니다. 이미지 교체 후 다시 빌드하고 반영하세요.
 
