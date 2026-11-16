@@ -4,5 +4,5 @@
 .main-logo .image-fallback { width: 250px; aspect-ratio: 3 / 2; }
 .home-navigation { display: flex; align-items: center; flex-direction: column; margin-top: 19px; gap: 34px; }
 .game-link { width: min(100%, 498px); min-height: 121px; }
-.philosophy-link { width: min(100%, 334px); min-height: 52px; }
+.home-slogan { margin: 0; color: #385e9f; font-size: clamp(15px, 3.5vw, 20px); letter-spacing: 2px; line-height: 1.6; }
 @media (max-width: 540px) { .home { padding: 24px 20px 40px; } .game-link { min-height: 100px; } .home-navigation { gap: 28px; } }
