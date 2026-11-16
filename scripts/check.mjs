@@ -26,7 +26,7 @@ const home = await readFile('dist/index.html', 'utf8');
 assert.match(home, /class="game-tile" href="\/unknown\/"/);
 assert.doesNotMatch(home, /data-inline-game|inline-game-notice/);
 const play = await readFile('dist/unknown/play/index.html', 'utf8');
-assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20592168\?color=333333"/);
+assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20596430\?color=333333"/);
 assert.match(play, /title="UNKNOWN 웹게임"/);
 assert.match(play, /allowfullscreen/);
 assert.match(play, /width="1600" height="900"/);

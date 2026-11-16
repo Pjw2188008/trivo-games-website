@@ -110,7 +110,7 @@ Deployments의 실패 로그를 확인하고 먼저 로컬에서 `npm install` �
 
 플레이 흐름: 메인 게임 타일 → `/unknown/` 소개 → 게임 시작 → `/unknown/play/` 실행.
 
-공식 Game Embed 주소는 `https://itch.io/embed-upload/20592168?color=333333`입니다. `unknown/play/index.html`에서 iframe으로 표시하며, 1600×900 기준의 16:9 게임 영역으로 화면 너비에 맞게 축소됩니다. itch.io 하단 바와 Unity 푸터용 높이는 별도로 확보하며 잘라내지 않습니다. 전체화면 API를 지원하는 브라우저에는 상단 전체화면 버튼을 표시합니다. title과 전체화면 속성을 적용했고 sandbox는 추가하지 않았습니다. 로딩 시간 안내와 `https://trivo-games.itch.io/unknown` 직접 실행 링크를 항상 제공합니다. 외부 iframe의 문서 로딩만으로 Unity 게임 로딩 성공을 판정하지 않습니다.
+공식 Game Embed 주소는 `https://itch.io/embed-upload/20596430?color=333333`입니다. `unknown/play/index.html`에서 iframe으로 표시하며, 1600×900 기준의 16:9 게임 영역으로 화면 너비에 맞게 축소됩니다. itch.io 하단 바와 Unity 푸터용 높이는 별도로 확보하며 잘라내지 않습니다. 전체화면 API를 지원하는 브라우저에는 상단 전체화면 버튼을 표시합니다. title과 전체화면 속성을 적용했고 sandbox는 추가하지 않았습니다. 로딩 시간 안내와 `https://trivo-games.itch.io/unknown` 직접 실행 링크를 항상 제공합니다. 외부 iframe의 문서 로딩만으로 Unity 게임 로딩 성공을 판정하지 않습니다.
 
 실제 Unity WebGL 게임은 itch.io에서 호스팅합니다. Unity 재빌드나 게임 파일의 GitHub·Cloudflare 직접 업로드는 이 홈페이지 변경에 필요하지 않습니다. 게임 업데이트는 itch.io에서 진행합니다. 사용자 승인 없이 게임 URL이나 Game Embed ID를 변경하지 마세요.
 
