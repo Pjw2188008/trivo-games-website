@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030d20">
+  <title>Lighknot — 별빛을 잇는 여행</title>
+  <meta name="description" content="작은 정령의 빛과 마법의 실로 끊어진 세계를 잇는 퍼즐 어드벤처.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Lighknot 게임">
+    <canvas id="game" width="1280" height="720" aria-label="빛과 실의 퍼즐 어드벤처"></canvas>
+    <div id="loading"><span class="loading-mark">◇</span><p>별빛을 모으는 중</p></div>
+    <nav id="title-menu" class="menu hidden" aria-label="메인 메뉴">
+      <button data-action="start">새 게임 · START</button>
+      <button data-action="continue" class="hidden">이어하기 · CONTINUE</button>
+      <button data-action="stages">스테이지 선택</button>
+      <button data-action="options">설정</button>
+    </nav>
+    <div id="title-caption" class="hidden">A QUIET JOURNEY OF LIGHT & THREAD</div>
+    <section id="panel" class="hidden" aria-label="게임 메뉴"></section>
+    <div id="hud" class="hidden"><div id="chapter"></div><button id="pause-button" aria-label="일시정지">Ⅱ</button></div>
+    <div id="return-fade" class="hidden" aria-hidden="true"></div>
+    <section id="tutorial" class="hidden" aria-label="현재 목표와 조작 방법" aria-live="polite"><div id="goal-section"><span class="guide-label">현재 학습</span><div id="lesson-title"></div><p id="lesson-action"></p></div><div id="control-section"><span class="guide-label">기본 조작</span><div id="lesson-keys"></div></div><div id="lesson-progress" aria-label="진행 상태"></div></section>
+    <div id="hint" class="hidden"></div><aside id="requested-hint" class="hidden" aria-label="요청한 힌트"><p id="requested-hint-text"></p><button id="close-hint" aria-label="힌트 닫기">×</button><span>H · 닫기</span></aside><div id="toast" role="status" aria-live="polite"></div>
+    <div id="controls" class="hidden"><span>A D <i>이동</i></span><span>SPACE <i>점프</i></span><span>우클릭 <i>빛</i></span><span>좌클릭 <i>실 연결</i></span><span>E <i>밀기 / 당기기</i></span><span>Q <i>해제</i></span><span>C <i>빛결 옮기기</i></span><span>Tab <i>슬롯</i></span><span>M <i>지도</i></span><span>H <i>단계별 힌트</i></span></div>
+    <div id="skip" class="hidden">ESC · 건너뛰기</div>
+  </main><p id="rotate-note">가로로 돌리면 더 넓게 탐험할 수 있어요.</p>
+  <script defer src="game.js"></script>
+</body>
+</html>

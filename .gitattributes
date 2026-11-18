@@ -1,0 +1,2 @@
+# Preserve the supplied static game exactly, including its manifest hashes.
+public/games/lighknot/** -text

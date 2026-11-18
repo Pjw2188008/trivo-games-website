@@ -1,8 +1,9 @@
 import { readFile, access } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
-const pages = ['index.html', 'unknown/index.html', 'philosophy/index.html', 'unknown/play/index.html'];
+const pages = ['index.html', 'unknown/index.html', 'philosophy/index.html', 'unknown/play/index.html', 'lighknot/index.html', 'games/lighknot/index.html'];
 const missingImages = new Set();
 for (const page of pages) {
   const html = await readFile(resolve('dist', page), 'utf8');
@@ -26,11 +27,20 @@ const home = await readFile('dist/index.html', 'utf8');
 assert.match(home, /class="game-tile" href="\/unknown\/"/);
 assert.doesNotMatch(home, /data-inline-game|inline-game-notice/);
 const play = await readFile('dist/unknown/play/index.html', 'utf8');
-assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20596430\?color=333333"/);
+assert.match(play, /src="https:\/\/itch\.io\/embed-upload\/20628710\?color=333333"/);
 assert.match(play, /title="UNKNOWN 웹게임"/);
 assert.match(play, /allowfullscreen/);
 assert.match(play, /width="1600" height="900"/);
 assert.doesNotMatch(play, /sandbox|준비 중/);
 assert.match(play, /href="https:\/\/trivo-games\.itch\.io\/unknown" target="_blank" rel="noopener noreferrer"/);
 console.log('PASS main → introduction → play route, exact official embed, fullscreen and fallback link');
+assert.match(home, /class="game-tile" href="\/lighknot\/"/);
+assert.match(await readFile('dist/lighknot/index.html', 'utf8'), /href="\/games\/lighknot\/">게임 시작<\/a>/);
+const manifest = JSON.parse(await readFile('public/games/lighknot/build-manifest.json', 'utf8'));
+for (const file of manifest.files) {
+  const content = await readFile(resolve('dist/games/lighknot', file.path));
+  assert.equal(content.length, file.bytes, `${file.path}: original size`);
+  assert.equal(createHash('sha256').update(content).digest('hex'), file.sha256, `${file.path}: original content`);
+}
+console.log(`PASS Lighknot routes and ${manifest.files.length} original game files preserved byte for byte`);
 if (missingImages.size) console.warn(`PENDING original image files (text fallbacks used): ${[...missingImages].join(', ')}`);
