@@ -5,6 +5,7 @@
 .game-tile img { display: block; width: 100%; height: auto; }
 .game-tile span { display: block; padding: 16px 20px; font-size: 18px; letter-spacing: 1px; }
 .game-tile:hover { background: var(--blue-hover); }
+.game-tile-cover { display: flex; align-items: center; justify-content: center; aspect-ratio: 1672 / 941; background: linear-gradient(135deg, #182f59, #4472c4); color: #fff; font-size: clamp(32px, 7vw, 80px); font-weight: 700; letter-spacing: .12em; }
 .game-notice { margin: 0; color: #3e5273; line-height: 1.8; word-break: keep-all; }
 .inline-game-panel { width: 100%; }
 .inline-game-panel iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 0; }

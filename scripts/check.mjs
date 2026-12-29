@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
-const pages = ['index.html', 'unknown/index.html', 'philosophy/index.html', 'unknown/play/index.html', 'lighknot/index.html', 'games/lighknot/index.html'];
+const pages = ['index.html', 'unknown/index.html', 'philosophy/index.html', 'unknown/play/index.html', 'lighknot/index.html', 'games/lighknot/index.html', 'flipside/index.html', 'flipside/play/index.html'];
 const missingImages = new Set();
 for (const page of pages) {
   const html = await readFile(resolve('dist', page), 'utf8');
@@ -35,6 +35,16 @@ assert.doesNotMatch(play, /sandbox|준비 중/);
 assert.match(play, /href="https:\/\/trivo-games\.itch\.io\/unknown" target="_blank" rel="noopener noreferrer"/);
 console.log('PASS main → introduction → play route, exact official embed, fullscreen and fallback link');
 assert.match(home, /class="game-tile" href="\/lighknot\/"/);
+assert.match(home, /class="game-tile" href="\/flipside\/"/);
+assert.match(await readFile('dist/flipside/index.html', 'utf8'), /href="\/flipside\/play\/">게임 시작<\/a>/);
+const flipside = await readFile('dist/flipside/play/index.html', 'utf8');
+assert.match(flipside, /src="https:\/\/itch\.io\/embed-upload\/21538868\?color=333333"/);
+assert.match(flipside, /title="FLIPSIDE 웹게임"/);
+assert.match(flipside, /width="640" height="380"/);
+assert.match(flipside, /allowfullscreen/);
+assert.doesNotMatch(flipside, /sandbox/);
+assert.match(flipside, /href="https:\/\/trivo-games\.itch\.io\/flipside" target="_blank" rel="noopener noreferrer"/);
+console.log('PASS FLIPSIDE navigation, official embed, 640 x 380, fullscreen and fallback');
 assert.match(await readFile('dist/lighknot/index.html', 'utf8'), /href="\/games\/lighknot\/">게임 시작<\/a>/);
 const manifest = JSON.parse(await readFile('public/games/lighknot/build-manifest.json', 'utf8'));
 for (const file of manifest.files) {

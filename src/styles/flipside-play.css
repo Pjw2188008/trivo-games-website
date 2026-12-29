@@ -1,0 +1,3 @@
+/* Preserve the official 640 x 380 embed ratio without cropping its contents. */
+.flipside-page .game-embed::before { padding-top: 59.375%; }
+.flipside-page .game-embed:fullscreen::before { display: none; }
