@@ -38,7 +38,7 @@ assert.match(home, /class="game-tile" href="\/lighknot\/"/);
 assert.match(home, /class="game-tile" href="\/flipside\/"/);
 assert.match(await readFile('dist/flipside/index.html', 'utf8'), /href="\/flipside\/play\/">게임 시작<\/a>/);
 const flipside = await readFile('dist/flipside/play/index.html', 'utf8');
-assert.match(flipside, /src="https:\/\/itch\.io\/embed-upload\/21538868\?color=333333"/);
+assert.match(flipside, /src="https:\/\/itch\.io\/embed-upload\/22193173\?color=333333"/);
 assert.match(flipside, /title="FLIPSIDE 웹게임"/);
 assert.match(flipside, /width="640" height="380"/);
 assert.match(flipside, /allowfullscreen/);
